@@ -35,6 +35,8 @@ export const portfolioData = {
     phoneLink: "tel:+447438029689",
 
     social_links: [
+        { name: "Google Scholar", url: "https://scholar.google.com/citations?user=v2aauDYAAAAJ&hl=en", icon: "simple-icons:googlescholar" },
+        { name: "ResearchGate", url: "https://www.researchgate.net/profile/Manoj-Thapa-8", icon: "simple-icons:researchgate" },
         { name: "GitHub", url: "https://github.com/iammanoj807", icon: "fa-brands fa-github" },
         { name: "LinkedIn", url: "https://www.linkedin.com/in/manoj-kumar-thapa-7595a5168", icon: "fa-brands fa-linkedin-in" },
         { name: "LeetCode", url: "https://leetcode.com/u/manojthapa/", icon: "simple-icons:leetcode" },

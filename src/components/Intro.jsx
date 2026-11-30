@@ -14,6 +14,8 @@ const Intro = () => {
     const links = [
         { label: 'Email', href: `mailto:${email}` },
         { label: 'CV', href: resume_link },
+        { label: 'Scholar', href: profile('Google Scholar') },
+        { label: 'ResearchGate', href: profile('ResearchGate') },
         { label: 'GitHub', href: profile('GitHub') },
         { label: 'LinkedIn', href: profile('LinkedIn') }
     ].filter(l => l.href);
