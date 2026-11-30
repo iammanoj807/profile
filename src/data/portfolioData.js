@@ -455,7 +455,7 @@ export const portfolioData = {
                 title: "Indian Currency Recognition for Visually Impaired using Deep Learning Technique",
                 authors: "Vinutha H., **M. K. Thapa**, P. Pandey, N. Pun, N. Paudel",
                 venue: "IJIRCCE, Vol. 9 Issue 7, July 2021 \u00b7 DOI 10.15680/IJIRCCE.2021.0907159",
-                link: `${import.meta.env.BASE_URL}indian-currency-recognition-ijircce-2021.pdf`
+                link: `${import.meta.env.BASE_URL}papers/indian-currency-recognition-2021/`
             }
         }
     ],
