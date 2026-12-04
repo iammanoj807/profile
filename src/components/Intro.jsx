@@ -25,7 +25,17 @@ const Intro = () => {
         <header className="intro">
             <div className="intro-text">
                 <h1 className="name">{name}</h1>
-                {tagline && <p className="tagline">{tagline}</p>}
+                {/* Each "·" part stays on one line, so phones wrap only between parts */}
+                {tagline && (
+                    <p className="tagline">
+                        {tagline.split(' · ').map((part, i, parts) => (
+                            <React.Fragment key={part}>
+                                <span className="link-item">{part}{i < parts.length - 1 && ' ·'}</span>
+                                {i < parts.length - 1 && ' '}
+                            </React.Fragment>
+                        ))}
+                    </p>
+                )}
                 {bio.map((paragraph, i) => (
                     <p key={i}>{renderBoldText(paragraph.replace('{mergedCount}', merged))}</p>
                 ))}
