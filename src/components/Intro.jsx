@@ -29,11 +29,16 @@ const Intro = () => {
                 {bio.map((paragraph, i) => (
                     <p key={i}>{renderBoldText(paragraph.replace('{mergedCount}', merged))}</p>
                 ))}
+                {/* Each link keeps the "/" after it, and the spaces between them let the
+                    line wrap on phones instead of widening the page. */}
                 <p className="links">
                     {links.map((l, i) => (
                         <React.Fragment key={l.label}>
-                            {i > 0 && <span className="sep" aria-hidden="true">/</span>}
-                            <a href={l.href} {...external(l.href)}>{l.label}</a>
+                            <span className="link-item">
+                                <a href={l.href} {...external(l.href)}>{l.label}</a>
+                                {i < links.length - 1 && <span className="sep" aria-hidden="true">/</span>}
+                            </span>
+                            {i < links.length - 1 && ' '}
                         </React.Fragment>
                     ))}
                 </p>

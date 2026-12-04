@@ -59,6 +59,8 @@ strong { font-weight: 600; }
 .intro p { margin: 0 0 12px; }
 .intro .tagline { margin: -4px 0 14px; font-size: 18px; color: var(--muted); text-align: center; }
 .links { text-align: center; margin-top: 18px !important; font-size: 17px; }
+.link-item { white-space: nowrap; }
+.links .sep { margin-right: 4px; } /* the space after each "/" adds the rest */
 .photo {
   width: 200px;
   height: 200px;
@@ -127,9 +129,11 @@ strong { font-weight: 600; }
   background: var(--card);
 }
 .pr-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
-.pr-list summary { cursor: pointer; list-style: none; }
+/* Hanging indent: a wrapped title lines up with its first line, not under the bullet
+   (the bullet is 0.75em wide at 1.6x the font size, i.e. 1.2em) */
+.pr-list summary { cursor: pointer; list-style: none; padding-left: 1.2em; text-indent: -1.2em; }
 .pr-list summary::-webkit-details-marker { display: none; }
-.pr-list summary::before { content: "•"; display: inline-block; width: 0.75em; font-size: 1.6em; line-height: 0; vertical-align: -0.12em; color: var(--text); }
+.pr-list summary::before { content: "•"; display: inline-block; text-indent: 0; width: 0.75em; font-size: 1.6em; line-height: 0; vertical-align: -0.12em; color: var(--text); }
 .pr-list summary:hover { color: var(--link-hover); }
 .pr-summary { margin: 4px 0 6px 18px; color: var(--muted); }
 .more { margin-top: 10px; padding: 0; border: 0; background: none; font: inherit; color: var(--link); cursor: pointer; }
@@ -159,10 +163,12 @@ strong { font-weight: 600; }
 /* Phones: photo above the bio, pictures above the text */
 @media (max-width: 680px) {
   .page { padding: 28px 16px 40px; }
-  .intro { grid-template-columns: 1fr; gap: 20px; }
+  /* minmax(0, 1fr): a long word or link can never make the page wider than the phone */
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .intro-text, .item-body, .item-head, .item-text, .dated li > div { overflow-wrap: break-word; }
   .photo { order: -1; justify-self: center; width: 150px; height: 150px; }
   .name { font-size: 30px; }
-  .item, .item.oss { grid-template-columns: 1fr; gap: 12px; }
+  .item, .item.oss { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   /* Phones: title, then its figure, then its text, with a rule between projects */
   .item.project { grid-template-areas: "head" "thumb" "text"; grid-template-rows: auto; row-gap: 12px; padding: 20px 12px; }
   .item.project .item-text { margin: 0; }
@@ -170,7 +176,7 @@ strong { font-weight: 600; }
   .item.project.highlight { border-radius: 6px; }
   .oss-thumb { justify-content: flex-start; }
   .oss-thumb img { width: 48px; height: 48px; }
-  .dated li { grid-template-columns: 1fr; gap: 2px; }
+  .dated li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 
 @media print {
