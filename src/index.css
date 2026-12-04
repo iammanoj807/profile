@@ -64,7 +64,8 @@ strong { font-weight: 600; }
 .photo {
   width: 200px;
   height: 200px;
-  border-radius: 50%;
+  border-radius: 16px; /* rounded square; 50% makes it a circle */
+  background: #eef1f4; /* the portrait is transparent: same light grey as the preview card */
   object-fit: cover;
   object-position: 50% 12%;
   user-select: none;
