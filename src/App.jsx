@@ -4,6 +4,7 @@ import News from './components/News';
 import Research from './components/Research';
 import OpenSource from './components/OpenSource';
 import Background from './components/Background';
+import ThemeToggle from './components/ThemeToggle';
 
 // A plain, single-column academic homepage.
 const App = () => {
@@ -17,6 +18,7 @@ const App = () => {
 
     return (
         <main className="page">
+            <ThemeToggle />
             <Intro />
             <News />
             <Research />

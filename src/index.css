@@ -10,7 +10,30 @@
   --rule: #e6e4df;
   --highlight: #fff6d0;
   --thumb-border: #e0ded8;
+  --sep: #b4b9bf;
+  --photo-bg: #eef1f4;
   --page: 860px;
+  color-scheme: light;
+}
+
+/* Night mode: only when the visitor turns it on (the button stores the choice; index.html applies
+   it before the page draws). Screen only: printing always uses the light colours. */
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: #17181b;
+    --card: #ecebe7;      /* figures are drawn on white: keep them on a light card, a little dimmer */
+    --text: #e4e4e1;
+    --muted: #a3a9b0;
+    --link: #79b8ff;
+    --link-hover: #79b8ff;
+    --rule: #2e3136;
+    --highlight: #2f2a17;
+    --thumb-border: #3a3d42;
+    --sep: #5b6168;
+    --photo-bg: #2a2d32;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] .item-thumb img { filter: brightness(0.93); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -34,12 +57,34 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
 strong { font-weight: 600; }
 
 .page {
+  position: relative;
   max-width: var(--page);
   margin: 0 auto;
   padding: 48px 20px 56px;
 }
 
-.sep { color: #b4b9bf; margin: 0 8px; }
+/* Night-mode switch, top right */
+.theme-toggle {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.theme-toggle:hover { color: var(--link); border-color: var(--link); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 18px; height: 18px; }
+
+.sep { color: var(--sep); margin: 0 8px; }
 .muted { color: var(--muted); }
 
 /* Intro: bio and links on the left, round photo on the right */
@@ -65,7 +110,7 @@ strong { font-weight: 600; }
   width: 240px;
   height: 240px;
   border-radius: 16px; /* rounded square; 50% makes it a circle */
-  background: #eef1f4; /* the portrait is transparent: same light grey as the preview card */
+  background: var(--photo-bg); /* the portrait is transparent: same light grey as the preview card */
   object-fit: cover;
   object-position: 50% 12%;
   user-select: none;
@@ -164,6 +209,7 @@ strong { font-weight: 600; }
 /* Phones: photo above the bio, pictures above the text */
 @media (max-width: 680px) {
   .page { padding: 28px 16px 40px; }
+  .theme-toggle { top: 10px; right: 12px; }
   /* minmax(0, 1fr): a long word or link can never make the page wider than the phone */
   .intro { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .intro-text, .item-body, .item-head, .item-text, .dated li > div { overflow-wrap: break-word; }
@@ -182,5 +228,6 @@ strong { font-weight: 600; }
 
 @media print {
   body { background: #fff; }
+  .theme-toggle { display: none; }
   .item.highlight { background: none; }
 }
