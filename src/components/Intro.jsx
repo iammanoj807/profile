@@ -57,8 +57,8 @@ const Intro = () => {
                 className="photo"
                 src={portrait}
                 alt={name}
-                width="200"
-                height="200"
+                width="240"
+                height="240"
                 draggable="false"
             />
         </header>

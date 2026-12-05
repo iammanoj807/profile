@@ -21,7 +21,7 @@ export const portfolioData = {
     resume_link: `${import.meta.env.BASE_URL}CV.pdf`,
     // Short bio for the homepage. {mergedCount} is filled in from openSource.
     bio: [
-        "I am applying to **PhD programs in Computer Science and AI**. I completed my MSc in Artificial Intelligence at **Aston University** in 2026; my thesis, supervised by Dr. Dan Dai, studied how far transfer learning can cut the labelled data an object detector needs. Before that I was a software engineer at **Accenture**, and I studied Computer Science at Dr. Ambedkar Institute of Technology.",
+        "I completed my MSc in Artificial Intelligence at **Aston University** in 2026; my thesis, supervised by Dr. Dan Dai, studied how far transfer learning can cut the labelled data an object detector needs. Before that I was a software engineer at **Accenture**, and I studied Computer Science at Dr. Ambedkar Institute of Technology.",
         "My research interests are **large language models and AI agents**, **retrieval-augmented generation**, **computer vision**, **low-data and self-supervised learning**, and **reliable ML systems**. I like to build a model and then test whether its numbers hold up against baselines, ablations and reference implementations. I also find and fix bugs in widely used ML libraries: {mergedCount} of my pull requests have been merged, in projects including OpenCV, Feast and UC Berkeley's DocETL.",
         "I am also open to research assistant positions in machine learning. On [learn.hamropedia.com](https://learn.hamropedia.com/) I publish free courses in machine learning, SQL and system design."
     ],

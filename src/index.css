@@ -45,7 +45,7 @@ strong { font-weight: 600; }
 /* Intro: bio and links on the left, round photo on the right */
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
+  grid-template-columns: minmax(0, 1fr) 240px;
   gap: 36px;
   align-items: center;
 }
@@ -62,8 +62,8 @@ strong { font-weight: 600; }
 .link-item { white-space: nowrap; }
 .links .sep { margin-right: 4px; } /* the space after each "/" adds the rest */
 .photo {
-  width: 200px;
-  height: 200px;
+  width: 240px;
+  height: 240px;
   border-radius: 16px; /* rounded square; 50% makes it a circle */
   background: #eef1f4; /* the portrait is transparent: same light grey as the preview card */
   object-fit: cover;
@@ -167,7 +167,7 @@ strong { font-weight: 600; }
   /* minmax(0, 1fr): a long word or link can never make the page wider than the phone */
   .intro { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .intro-text, .item-body, .item-head, .item-text, .dated li > div { overflow-wrap: break-word; }
-  .photo { order: -1; justify-self: center; width: 150px; height: 150px; }
+  .photo { order: -1; justify-self: center; width: 180px; height: 180px; }
   .name { font-size: 30px; }
   .item, .item.oss { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   /* Phones: title, then its figure, then its text, with a rule between projects */
