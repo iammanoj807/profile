@@ -7,9 +7,9 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const gradeText = (edu) =>
     edu.gradeLabel?.startsWith('CGPA') ? `CGPA ${edu.grade}/10` : `${edu.gradeLabel}: ${edu.grade}`;
 
-/** Publication, education and experience: the short, list-style part of the page. */
+/** Publication, education, experience and certificates: the short, list-style part of the page. */
 const Background = () => {
-    const { education, experience } = portfolioData;
+    const { education, experience, certifications = [] } = portfolioData;
     const publications = education.map(e => e.publication).filter(Boolean);
 
     return (
@@ -70,6 +70,31 @@ const Background = () => {
                     ))}
                 </ul>
             </section>
+
+            {certifications.length > 0 && (
+                <section className="section" aria-labelledby="certificates">
+                    <h2 id="certificates">Certificates</h2>
+                    <ul className="plain-list">
+                        {certifications.map(c => (
+                            <li key={c.title}>
+                                <a className="pub-title" href={c.link} {...ext}>{c.title}</a>, {c.subtitle}
+                                {c.date && <>, {c.date}</>}
+                                {c.note && <div className="muted">{renderBoldText(c.note)}</div>}
+                                {c.links && (
+                                    <div>
+                                        {c.links.map((l, i) => (
+                                            <React.Fragment key={l.href}>
+                                                {i > 0 && <span className="sep" aria-hidden="true">/</span>}
+                                                <a href={l.href} {...ext}>{l.label}</a>
+                                            </React.Fragment>
+                                        ))}
+                                    </div>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
         </>
     );
 };

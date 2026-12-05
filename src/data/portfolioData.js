@@ -157,6 +157,7 @@ export const portfolioData = {
 
     // News items besides merged PRs (those are listed automatically). date: "YYYY-MM" or "YYYY-MM-DD".
     news: [
+        { date: "2026-12-05", text: "Completed the **2026 Aspire Leaders Program** at the Aspire Institute, a leadership program designed by Harvard Business School professors: one of 22,975 students who completed it, out of 108,016 accepted to Cohort 4." },
         { date: "2026-11-23", text: "Applying to **PhD programs in Computer Science and AI**." },
         { date: "2026-11-15", text: "Took part in the **2026 NASA Space Apps Challenge** (14–15 Nov) with Rehearsal Grounds, which finds Earth terrain that matches Moon and Mars landing sites." },
         { date: "2026-04-09", text: "Awarded my MSc in Artificial Intelligence by Aston University." }
@@ -248,6 +249,16 @@ export const portfolioData = {
             tags: ["Python", "Dask", "pandas"]
         },
         {
+            project: "Feast",
+            area: "Feature store",
+            repo: "feast-dev/feast",
+            pr: 7214,
+            merged: "2026-12-03",
+            title: "Request columns read as the point-in-time cutoff in Ray",
+            summary: "In the Ray offline store, an entity dataframe column named like a source's timestamp field was used as the point-in-time cutoff, so get_historical_features returned missing or future feature values (**30, NA** instead of **20, 20**), and integer or string columns of that name could lose rows or return an empty result with no error. The join now uses an internal column name, as the file store does since #7177.",
+            tags: ["Python", "Ray", "pandas"]
+        },
+        {
             project: "open-notebook",
             area: "Feature",
             repo: "lfnovo/open-notebook",
@@ -307,6 +318,26 @@ export const portfolioData = {
             title: "Time-series values lost when rows share a time step",
             summary: "The time-series processors wrote whole rows onto the sampling grid, so when two rows fell in the same time step, the later row's missing values erased earlier observed values of other features. With the built-in in-hospital mortality task on the MIMIC-IV demo, **712** of 5,398 observed lab cells (13.2%) became missing; now none are lost.",
             tags: ["Python", "Healthcare", "Time series"]
+        },
+        {
+            project: "Unstructured",
+            area: "Document parsing",
+            repo: "Unstructured-IO/unstructured",
+            pr: 4683,
+            merged: "2026-12-02",
+            title: "CSV and TSV rows wider than the first row",
+            summary: "partition_csv and partition_tsv failed with a ParserError, or silently lost text, when a row had more fields than the first row: with a header, the rows 1,2,3 and 4,5,6 came out as **2 3** and **5 6**, and the repository's own single-column.csv example could not be parsed. Every record is now read whole.",
+            tags: ["Python", "pandas", "Document parsing"]
+        },
+        {
+            project: "tslearn",
+            area: "Time-series machine learning",
+            repo: "tslearn-team/tslearn",
+            pr: 809,
+            merged: "2026-12-04",
+            title: "PAA and SAX that ignored the last time steps",
+            summary: "When a series length was not a multiple of n_segments, PAA, SAX and 1d-SAX never used the last time steps, inverse_transform zero-filled them, and distance_paa broke the lower bound it promises in **24–50%** of random pairs. Segments now differ in length by at most one, so every time step counts and the bound holds; divisible lengths give bit-identical results.",
+            tags: ["Python", "Cython", "Time series"]
         }
     ],
 
@@ -462,10 +493,25 @@ export const portfolioData = {
         }
     ],
 
+    // Shown in the Certificates section, in this order. Optional: date, note (supports **bold**),
+    // links: [{ label, href }] shown after the note.
     certifications: [
         {
+            title: "2026 Aspire Leaders Program",
+            subtitle: "Aspire Institute",
+            date: "Dec 2026",
+            link: "https://engage.aspireleaders.org/share/certificate/did:rcw:14c1fd94-abc4-45ce-a96d-18d57ae6170c",
+            note: "A six-week, 40-hour leadership program designed by Harvard Business School professors. One of **22,975** students who completed it, out of **108,016** accepted to Cohort 4.",
+            links: [
+                { label: "certificate", href: `${import.meta.env.BASE_URL}certificates/aspire-leaders-2026-certificate.pdf` },
+                { label: "verify certificate", href: "https://engage.aspireleaders.org/share/certificate/did:rcw:14c1fd94-abc4-45ce-a96d-18d57ae6170c" },
+                { label: "letter of acknowledgement", href: `${import.meta.env.BASE_URL}certificates/aspire-leaders-2026-letter.pdf` },
+                { label: "verify letter", href: "https://engage.aspireleaders.org/share/certificate/did:rcw:9a9e569f-e856-430f-8ca2-e2881c67c181" }
+            ]
+        },
+        {
             title: "Galactic Problem Solver",
-            subtitle: "NASA Space Apps Challenge 2026",
+            subtitle: "NASA Space Apps Challenge 2026 (participation)",
             link: `${import.meta.env.BASE_URL}space-apps-2026-certificate.jpg`
         },
         {
